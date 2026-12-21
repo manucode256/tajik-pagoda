@@ -1,0 +1,528 @@
+:root {
+  --text: #f8fafc;
+  --muted: rgba(248, 250, 252, 0.78);
+  --card-bg: rgba(15, 23, 42, 0.34);
+  --card-border: rgba(255, 255, 255, 0.22);
+  --accent: #38bdf8;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+  transition: background 0.6s ease;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Заминаҳо вобаста ба обу ҳаво */
+body.theme-day {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+}
+
+body.theme-night {
+  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+}
+
+body.theme-cloudy {
+  background: linear-gradient(135deg, #475569, #334155);
+}
+
+body.theme-rain {
+  background: linear-gradient(135deg, #1e3a5f, #0f172a);
+}
+
+body.theme-snow {
+  background: linear-gradient(135deg, #64748b, #94a3b8);
+}
+
+#weather-effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Сарлавҳа */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 2rem;
+}
+
+.brand h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-select {
+  background: rgba(15, 23, 42, 0.45);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.lang-select option {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px 14px;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-glass {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.btn-primary {
+  background: #0ea5e9;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #0284c7;
+}
+
+.unit-toggle {
+  display: flex;
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 3px;
+}
+
+.unit-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.unit-btn.active {
+  background: #fff;
+  color: #0f172a;
+}
+
+/* Ҷустуҷӯ */
+.search-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.search-box {
+  display: flex;
+  gap: 8px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  background: rgba(15, 23, 42, 0.35);
+  color: var(--text);
+  font: inherit;
+  backdrop-filter: blur(10px);
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.suggestions {
+  list-style: none;
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+}
+
+.suggestions li {
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.suggestions li:hover {
+  background: rgba(56, 189, 248, 0.2);
+}
+
+.quick-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.status-msg {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.28);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  font-size: 0.9rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Картаҳо */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  backdrop-filter: blur(14px);
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+.current-main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.current-main h2 {
+  font-size: 1.8rem;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.temp-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-icon {
+  font-size: 3rem;
+}
+
+.temp-value {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.weather-desc {
+  margin: 10px 0 18px;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric .label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.metric strong {
+  font-size: 1.05rem;
+}
+
+/* Пешгӯии соатӣ */
+.hourly-list {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.hourly-item {
+  min-width: 78px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Пешгӯии 7-рӯза */
+.daily-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.daily-item {
+  display: grid;
+  grid-template-columns: 120px 44px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Аниматсияҳои борон, барф ва ситора */
+.rain-drop {
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.45);
+  animation: fall linear infinite;
+}
+
+.snow-flake {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  animation: fall linear infinite;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 2.5s ease-in-out infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(105vh); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+/* ===== Адаптивӣ барои телефонҳо ва планшетҳо ===== */
+@media (max-width: 640px) {
+  body {
+    padding: 14px 10px 32px;
+  }
+
+  .app {
+    gap: 14px;
+  }
+
+  /* Сарлавҳа ва тугмаҳои идоракунӣ */
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .brand h1 {
+    font-size: 1.35rem;
+  }
+
+  .controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lang-select {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .btn-glass {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* Сатри ҷустуҷӯ */
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input,
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .suggestions {
+    top: 102px; /* Дар зери input ва тугмаи ҷустуҷӯ */
+  }
+
+  /* Картаи асосӣ */
+  .card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .current-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .current-main h2 {
+    font-size: 1.45rem;
+  }
+
+  .weather-icon {
+    font-size: 2.4rem;
+  }
+
+  .temp-value {
+    font-size: 2.7rem;
+  }
+
+  /* 2 сутун дар телефон барои нишондиҳандаҳо */
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .metric {
+    padding: 10px;
+  }
+
+  /* Пешгӯии соатӣ */
+  .hourly-item {
+    min-width: 70px;
+    padding: 8px 6px;
+  }
+
+  /* Пешгӯии 7-рӯза — тақсимоти компактӣ барои телефони танг */
+  .daily-item {
+    grid-template-columns: 72px 32px 1fr auto;
+    gap: 6px;
+    padding: 9px 10px;
+    font-size: 0.88rem;
+  }
+
+  .daily-item .muted {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 380px) {
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .daily-item {
+    grid-template-columns: 60px 28px 1fr auto;
+    font-size: 0.82rem;
+  }
+}
